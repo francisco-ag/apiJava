@@ -19,4 +19,14 @@ public class CustomerService {
         return repository.findById(id).orElse(null);
     }
 
+    // Buscar por apellido
+    public List<Customer> findByLastName(String lastName) {
+        return repository.findByLastName(lastName);
+    }
+
+    // Buscar clientes activos usando consulta SQL nativa
+    public List<Customer> getActiveCustomers() {
+        return repository.getActiveCustomers();
+    }
+
 }

@@ -19,4 +19,36 @@ public class CustomerController {
         return service.findAll();
     }
 
+    // ---------------------------------
+    // Buscar cliente por ID
+    // ---------------------------------
+    @GetMapping("/{id}")
+    public Customer getCustomerById(@PathVariable Integer id) {
+        return service.findById(id);
+    }
+
+    // ---------------------------------
+    // Buscar cliente por apellido JPA
+    // ---------------------------------
+    @GetMapping("/lastname/{lastName}")
+    public List<Customer> getCustomersByLastName(@PathVariable String lastName) {
+        return service.findByLastName(lastName);
+    }
+
+    // -------------------------------------------
+    // Clentes activos usando consulta SQL nativa
+    // -------------------------------------------
+    @GetMapping("/active")
+    public List<Customer> getActiveCustomers() {
+        return service.getActiveCustomers();
+    }
+
+
+
+
+
+
+
+
+
 }
